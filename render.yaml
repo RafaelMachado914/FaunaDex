@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: faunadex
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: SCANS_PER_USER_PER_DAY
+        value: '20'
+      - key: SCANS_TOTAL_PER_DAY
+        value: '100'
