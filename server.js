@@ -35,7 +35,7 @@ function reserveScan(user){
   scans.set(user.id,n+1);totalScans++;
 }
 const schema={type:'object',additionalProperties:false,properties:{found:{type:'boolean'},name:{type:'string'},scientific:{type:'string'},type:{type:'string',enum:TYPES},power:{type:'integer'},habitat:{type:'string'},description:{type:'string'},ability:{type:'string'},confidence:{type:'string',enum:['alta','media','baixa']}},required:['found','name','scientific','type','power','habitat','description','ability','confidence']};
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json; charset=utf-8'};
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 async function body(req){let total=0;const parts=[];for await(const chunk of req){total+=chunk.length;if(total>4*1024*1024)throw Object.assign(new Error('Imagem muito grande.'),{status:413});parts.push(chunk);}try{return JSON.parse(Buffer.concat(parts).toString());}catch{throw Object.assign(new Error('JSON inválido.'),{status:400});}}
 let active=0;
@@ -69,7 +69,7 @@ const server=http.createServer(async(req,res)=>{
     }
     if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Método não permitido.'});
     // Lista explícita: nenhum arquivo privado pode ser servido.
-    const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/rules.js':'rules.js'};
+    const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/rules.js':'rules.js','/pwa.js':'pwa.js','/sw.js':'sw.js','/manifest.webmanifest':'manifest.webmanifest','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/icon-maskable.png':'icon-maskable.png'};
     const file=files[url.pathname];if(!file)return json(res,404,{error:'Não encontrado.'});
     const bytes=await readFile(path.join(root,'public',file));res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:bytes);
   }catch(e){console.error(e.message);if(!res.headersSent)json(res,e.status||500,{error:e.status?e.message:'Não foi possível concluir a operação. Tente novamente.'});}

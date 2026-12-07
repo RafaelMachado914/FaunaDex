@@ -19,6 +19,8 @@ test('HTTP: saúde, configuração pública, autenticação e autorização do s
  const config=await (await fetch(url+'/api/config')).json();assert.equal(config.supabaseKey,'public-test-key');assert.ok(!JSON.stringify(config).includes('private-test-key'));
  assert.equal((await fetch(url+'/config.js')).status,404);
  assert.equal((await fetch(url+'/')).status,200);
+ const manifestResponse=await fetch(url+'/manifest.webmanifest');assert.equal(manifestResponse.status,200);assert.match(manifestResponse.headers.get('content-type'),/application\/manifest\+json/);const manifest=await manifestResponse.json();assert.equal(manifest.display,'fullscreen');for(const icon of manifest.icons){const response=await fetch(url+icon.src);assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'image/png');}
+ for(const name of ['/sw.js','/pwa.js']){const response=await fetch(url+name);assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/javascript/);}
  const scan=(token,image='data:image/jpeg;base64,YQ==')=>fetch(url+'/api/identify',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},body:JSON.stringify({image})});
  assert.equal((await scan()).status,401);assert.equal((await scan('bad')).status,401);assert.equal((await scan('denied')).status,403);assert.equal((await scan('allowed','invalid')).status,400);
 });

@@ -1,0 +1,19 @@
+FaunaDex 1.3 — Atualização para o projeto 1.2 já hospedado
+
+1. Extraia o ZIP na pasta existente FaunaDex_Publicacao (onde está package.json).
+   Mescle as pastas e substitua os arquivos quando solicitado. Não crie uma nova pasta de projeto.
+   Este pacote NÃO contém config.js, .env, .git, credenciais nem SQL.
+2. Opcional: execute npm test e npm start para testar localmente.
+3. Envie as mudanças ao GitHub: git add . ; git status ; git commit -m "FaunaDex PWA" ; git push
+   Confira se config.js e .env não estão rastreados antes de enviar.
+4. Render: aguarde o deploy automático ou Manual Deploy > Deploy latest commit.
+   Preserve as variáveis de ambiente existentes. Não é necessário alterar Google ou Supabase.
+5. Abra https://faunadex.onrender.com no Chrome Android com internet e o serviço ativo.
+   Atualize a página e use o menu de três pontos > Instalar aplicativo / Adicionar à tela inicial.
+   Abra pelo ícone criado. O modo fullscreen depende do suporte do aparelho.
+
+O cache guarda somente a interface, biblioteca pública e configuração pública do Supabase.
+Não guarda tokens OAuth, fotos, requisições de identificação ou respostas privadas do banco.
+Após o primeiro carregamento, o shell pode abrir sem a página de espera do Render.
+O reconhecimento pela IA ainda depende de conexão e de o backend estar ativo. O login e a
+coleção também dependem dos serviços externos. A primeira abertura e atualizações podem exigir rede.
