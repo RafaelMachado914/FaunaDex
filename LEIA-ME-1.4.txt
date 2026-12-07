@@ -1,0 +1,55 @@
+FAUNADEX 1.4 — Atualização da versão PWA 1.3
+
+1. SUPABASE: abra SQL Editor > New query. Copie e execute ATUALIZACAO-1.4.sql.
+   A regra impede duas fichas com o mesmo nome científico binomial por usuário.
+   Ela não exclui nem modifica os animais existentes. Se a criação do índice
+   falhar por duplicatas, consulte as duplicatas no SQL Editor:
+
+   WITH keys AS (
+     SELECT user_id, btrim(regexp_replace(substring(lower(btrim(card->>'scientific'))
+       from '^[a-z]+[[:space:]]+[a-z]+(?:[[:space:]]|$)'), '[[:space:]]+', ' ', 'g')) AS especie
+     FROM public.animals
+   ) SELECT user_id, especie, count(*) FROM keys
+   WHERE especie IS NOT NULL AND split_part(especie,' ',2) NOT IN ('sp','spp','cf','aff','indet','species')
+   GROUP BY 1,2 HAVING count(*) > 1;
+
+   Escolha qual ficha manter e exclua as demais pelo próprio catálogo, antes
+   de executar a atualização novamente. A comparação considera também espaços
+   internos, diferenças de maiúsculas e os dois primeiros termos do nome científico.
+   Registros antigos sem nome científico válido não são excluídos, mas novos
+   registros exigem identificação da espécie. Sinônimos taxonômicos podem escapar
+   se a IA retornar nomes diferentes; a IA é instruída a preferir o nome aceito.
+
+2. Extraia este ZIP diretamente na pasta FaunaDex_Publicacao existente, ao lado
+   do package.json. Substitua os arquivos quando solicitado. O ZIP não contém
+   config.js, .env, .git nem chaves. Mantenha sua configuração e banco atuais.
+
+3. Opcional: npm test e npm start para testar localmente. Depois:
+   git add .
+   git status
+   git commit -m "FaunaDex 1.4 - especies unicas e batalha por turnos"
+   git push
+   Verifique que config.js e .env não serão publicados.
+
+4. Render: deploy automático ou Manual Deploy > Deploy latest commit.
+   Não altere as variáveis de ambiente nem o OAuth. Abra o app conectado à
+   internet; se a versão antiga continuar visível, feche o app e reabra após
+   a atualização do service worker. O cache mudou para v1.4.0. Não é preciso
+   apagar dados do navegador nem desinstalar a PWA.
+
+REGRAS
+- Uma ficha por espécie científica por conta. Tipos (água, ar, terra, híbrido)
+  continuam podendo se repetir entre espécies diferentes.
+- Fotos de telas, livros, revistas e outras reproduções detectadas são recusadas
+  pelo backend. Fotos com origem ou espécie incerta também são recusadas.
+  A galeria continua funcionando para fotos reais. A análise visual não prova
+  autenticidade e pode errar; não é uma solução antifraude inviolável. A política
+  atual permite inserções autenticadas diretamente no Supabase, então o bloqueio
+  visual aplica-se ao fluxo normal do app, não a clientes modificados.
+- Arena: selecione dois animais distintos da coleção. O segundo é controlado
+  pelo computador. Ambos começam com 100 PV; atacante usa poder de 1 a 50,
+  vantagens de tipo e variação de 10%. Atacar e curar consomem o turno e a CPU
+  responde, salvo quando é derrotada. Cada duelo tem duas curas de até 25 PV.
+  Fugir encerra o duelo sem contra-ataque. Vida e curas reiniciam em novo duelo.
+- Não altera fotos ou coleção existentes, não cria animais de demonstração,
+  preserva login Google, PWA, carcaça roxa, controles físicos e hospedagem.

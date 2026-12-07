@@ -33,3 +33,6 @@
   .screen { max-height: max(215px, calc(100dvh - 265px)); }
   .system-controls { margin-bottom: 7px; }
 }
+
+/* Arena por turnos: mantém a aparência do LCD original. */
+.battle-status{font-size:11px;line-height:1.45;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:5px 0;margin-top:7px;min-height:48px}.battle-status b{display:block;font-size:12px;margin-bottom:2px}.hp-label{font-size:10px;font-weight:bold;text-align:left}.battle-actions{flex-wrap:nowrap;gap:4px}.battle-actions button{min-width:0;padding:5px 3px;font-size:11px}.screen button:disabled{opacity:.45;cursor:default;background:transparent;color:var(--ink)}.battle-card p{margin:3px 0}.battle-card .meter{margin:3px 0}.battle-card img{max-width:100%}
