@@ -1,0 +1,59 @@
+FAUNADEX 1.5 — ARENA ONLINE
+Atualização para a versão 1.4. Mantém as chaves, Google OAuth, catálogo e PWA.
+
+1. SUPABASE: SQL Editor > New query. Se não executou ATUALIZACAO-1.4.sql,
+   execute-o primeiro. Depois copie e execute ATUALIZACAO-1.5.sql.
+   A migração 1.5 cria duas tabelas e uma função RPC; não apaga os animais.
+   Não é necessário ativar Supabase Realtime: a arena consulta o estado a cada
+   2,2 segundos enquanto está aberta. Cada conta tem um duelo aberto por vez.
+   As tabelas de partidas e XP não são editáveis diretamente pelo navegador.
+
+2. Extraia o ZIP na pasta FaunaDex_Publicacao, ao lado de package.json.
+   Substitua os arquivos solicitados. Não há config.js, .env, .git ou chaves
+   neste ZIP. Não apague a pasta .git e não substitua suas credenciais.
+
+3. Teste localmente com npm test e npm start. Depois:
+   git add .
+   git status
+   git commit -m "FaunaDex 1.5 - arena online e XP"
+   git push
+   Confira que nenhuma credencial está entre os arquivos rastreados.
+   Render: deploy automático ou Manual Deploy > Deploy latest commit.
+   Nenhuma nova variável de ambiente é necessária. Feche e reabra a PWA
+   conectado à internet para atualizar o cache (v1.5.0). Pode ser necessário
+   atualizar a página e reabrir novamente. Não limpe dados do site.
+
+4. AMIGOS: duas contas Google diferentes, cada uma com pelo menos um animal.
+   Para registrar animais, o amigo precisa estar autorizado em ALLOWED_EMAILS
+   (seu email e o dele separados por vírgula, no Render). Se o OAuth estiver
+   em modo de teste, verifique também a lista de usuários de teste do Google.
+   A arena não utiliza créditos OpenAI. Cada jogador escolhe um animal,
+   um cria a sala e compartilha o código de 12 caracteres; o outro entra.
+   O primeiro turno é sorteado. Os jogadores veem as fotos e informações
+   básicas dos animais escolhidos (inclusive no histórico dos duelos).
+
+REGRAS:
+- 100 PV por animal; poder 1–50 é dano base; vantagem x1,30, desvantagem x0,80.
+  Dano mínimo 1, arredondado. Sem variação aleatória no dano normal.
+- 2 curas por jogador: 25 PV cada, limitados a 100. Cada cura consome um turno.
+- 1 item especial sorteado independentemente para cada jogador, uso único:
+  Impulso: executa um ataque com 50% a mais de dano, consumindo o turno.
+  Bloqueio: pula o turno do inimigo; permite agir novamente.
+  Cura extra: recupera 25 PV e consome o turno.
+- Vitória: +1 XP; nível inicial 1, sobe a cada 10 XP acumulados. Derrota: 0 XP.
+  Desistir concede a vitória ao adversário; voltar permite retomar o duelo.
+- Partida e XP são persistidos no banco. A RPC valida usuário, propriedade do
+  animal, turno, revisão, limites de vida e de itens; concede XP em transação.
+- Scanner: removidos os seletores de arquivo (incluindo fallback nativo).
+  Só câmera ao vivo, em HTTPS ou localhost. A validação de reproduções da 1.4
+  continua. Não prova que uma foto é original; a política antiga de registro
+  permite que clientes modificados tentem inserir fichas diretamente.
+- Não há mecanismo competitivo anti-farming: amigos podem combinar vitórias.
+
+VALIDAÇÃO: npm test verifica servidor, regras anteriores e ausência de
+seletores de arquivo. O novo SQL precisa ser executado e testado no Supabase:
+(a) crie uma sala e entre com a segunda conta; (b) teste turno, cura, item,
+(c) termine o duelo e confira +1 XP; (d) feche/reabra e confira persistência;
+(e) teste com 9 XP e vitória para conferir subida de nível. A migração não
+foi executada em um PostgreSQL real neste ambiente. O teste de navegador foi
+bloqueado pelo ambiente; não houve teste ponta a ponta com contas reais.
