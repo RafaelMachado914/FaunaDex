@@ -1,5 +1,5 @@
-const CACHE = 'faunadex-shell-v1.6.0';
-const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png'];
+const CACHE = 'faunadex-shell-v1.7.0';
+const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/social-ui.js','/social-rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png'];
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 async function updateConfig(cache) {
   const response = await fetch('/api/config', {cache:'no-store', credentials:'omit'});
