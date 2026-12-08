@@ -11,5 +11,5 @@ test('1.5: scanner usa câmera ao vivo e não oferece seleção de arquivos',()=
 test('1.5: progresso discreto, RPC da arena e versão PWA atual',()=>{
  assert.match(read('public/index.html'),/id="playerProgress"/);
  assert.match(read('public/app.js'),/client\.rpc\('faunadex_arena'/);
- assert.match(read('public/sw.js'),/v1\.7\.4/);
+ assert.match(read('public/sw.js'),/v1\.8\.0/);
 });
