@@ -1,36 +1,5 @@
--- FaunaDex 1.5: execute no SQL Editor antes de publicar os arquivos.
--- Não altera animais, fotografias nem autenticação existentes.
+-- FaunaDex 1.6: execute depois da 1.5. Mantém partidas, XP e animais.
 begin;
-create table if not exists public.fd15_progress (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  total_xp bigint not null default 0 check(total_xp >= 0)
-);
-create table if not exists public.fd15_duels (
-  id uuid primary key default gen_random_uuid(),
-  code text not null unique default upper(substr(replace(gen_random_uuid()::text,'-',''),1,12)),
-  p1 uuid not null references auth.users(id) on delete cascade,
-  p2 uuid references auth.users(id) on delete cascade,
-  animal1 jsonb not null, animal2 jsonb,
-  hp1 integer not null default 100 check(hp1 between 0 and 100),
-  hp2 integer not null default 100 check(hp2 between 0 and 100),
-  heals1 integer not null default 2 check(heals1 between 0 and 2),
-  heals2 integer not null default 2 check(heals2 between 0 and 2),
-  item1 text not null check(item1 in ('boost','skip','heal')),
-  item2 text check(item2 in ('boost','skip','heal')),
-  used1 boolean not null default false, used2 boolean not null default false,
-  turn integer not null default 1 check(turn in (1,2)),
-  revision integer not null default 0,
-  status text not null default 'waiting' check(status in ('waiting','active','finished','cancelled')),
-  winner uuid, last_log text not null default 'Aguardando adversário.',
-  updated_at timestamptz not null default now(),
-  check(p2 is null or p2 <> p1)
-);
-create index if not exists fd15_duels_p1 on public.fd15_duels(p1,updated_at desc);
-create index if not exists fd15_duels_p2 on public.fd15_duels(p2,updated_at desc);
-alter table public.fd15_progress enable row level security;
-alter table public.fd15_duels enable row level security;
-revoke all on public.fd15_progress,public.fd15_duels from public,anon,authenticated;
--- Sem acesso direto às tabelas: somente a função abaixo pode conceder XP ou alterar a partida.
 create or replace function public.faunadex_arena(
   p_action text, p_room uuid default null, p_code text default null,
   p_animal uuid default null, p_revision integer default null
@@ -69,7 +38,17 @@ begin
     if a is null then raise exception 'Escolha um animal da sua própria coleção.'; end if;
     special := (array['boost','skip','heal'])[1+floor(random()*3)::integer];
     if p_action='create' then
-      insert into public.fd15_duels(p1,animal1,item1) values(uid,a,special) returning * into r;
+      if p_code is null then
+        -- Compatibilidade com clientes 1.5 ainda em cache.
+        insert into public.fd15_duels(p1,animal1,item1) values(uid,a,special) returning * into r;
+      else
+        if p_code !~ '^[0-9]{6}$' then raise exception 'Digite um código de 6 números.'; end if;
+        begin
+          insert into public.fd15_duels(p1,animal1,item1,code) values(uid,a,special,p_code) returning * into r;
+        exception when unique_violation then
+          raise exception 'Este código já foi utilizado. Escolha outros 6 números.';
+        end;
+      end if;
     else
       select * into r from public.fd15_duels where code=upper(btrim(p_code)) for update;
       if not found or r.status<>'waiting' or r.p1=uid then raise exception 'Sala indisponível ou código inválido.'; end if;

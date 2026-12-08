@@ -8,8 +8,8 @@ test('1.5: scanner usa câmera ao vivo e não oferece seleção de arquivos',()=
  assert.doesNotMatch(js,/fileInput|captureInput|GALERIA|readPhoto/);
  assert.match(js,/getUserMedia/);
 });
-test('1.5: progresso discreto, RPC da arena e nova versão PWA',()=>{
+test('1.5: progresso discreto, RPC da arena e versão PWA atual',()=>{
  assert.match(read('public/index.html'),/id="playerProgress"/);
  assert.match(read('public/app.js'),/client\.rpc\('faunadex_arena'/);
- assert.match(read('public/sw.js'),/v1\.5\.0/);
+ assert.match(read('public/sw.js'),/v1\.6\.0/);
 });
