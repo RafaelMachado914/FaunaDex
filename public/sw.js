@@ -1,4 +1,4 @@
-const CACHE = 'faunadex-shell-v1.7.0';
+const CACHE = 'faunadex-shell-v1.7.4';
 const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/social-ui.js','/social-rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png'];
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 async function updateConfig(cache) {
@@ -14,7 +14,7 @@ async function updateConfig(cache) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(SHELL);
+    await cache.addAll(SHELL.map(path => new Request(path,{cache:'reload'})));
     await Promise.allSettled([updateConfig(cache), cache.add(new Request(SDK,{mode:'cors',credentials:'omit'}))]);
     await self.skipWaiting();
   })());

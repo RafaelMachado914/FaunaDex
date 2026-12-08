@@ -20,3 +20,11 @@ test('1.7: PWA serves and caches social modules; profile, toast and friend UI wi
  for(const file of ['social-ui.js','social-rules.js']){assert.ok(sw.includes('/'+file));assert.ok(server.includes('/'+file));}
  assert.match(app,/social\.sync\(\)/);assert.match(app,/social\.invitePanel\(\)/);assert.match(ui,/CONQUISTA DESBLOQUEADA/);assert.match(ui,/p_value:item.id/);assert.match(read('public/index.html'),/id="achievementToast"/);
 });
+
+test('1.7.3: rarity helper still classifies all bands correctly',()=>{
+  assert.equal(rarity(15),'comum');
+  assert.equal(rarity(16),'incomum');
+  assert.equal(rarity(26),'raro');
+  assert.equal(rarity(36),'epico');
+  assert.equal(rarity(45),'lendario');
+});

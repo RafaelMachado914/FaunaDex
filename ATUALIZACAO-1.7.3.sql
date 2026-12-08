@@ -3,9 +3,11 @@ begin;
 create table if not exists public.fd17_profiles (
  user_id uuid primary key references auth.users(id) on delete cascade,
  nickname text not null check(char_length(nickname) between 3 and 24),
+ avatar text not null default '◆',
  friend_code text not null unique default upper(replace(gen_random_uuid()::text,'-',''))
 );
 create unique index if not exists fd17_nickname_unique on public.fd17_profiles(lower(nickname));
+alter table public.fd17_profiles add column if not exists avatar text not null default '◆';
 create table if not exists public.fd17_friends (
  sender uuid not null references auth.users(id) on delete cascade,
  recipient uuid not null references auth.users(id) on delete cascade,
@@ -88,7 +90,7 @@ begin
 end; $$;
 -- Estatísticas privadas: só o dono ou amigos aceitos podem consultar o perfil completo.
 create or replace function public.fd17_profile_data(uid uuid) returns jsonb language sql stable security definer set search_path='' as $$
- select jsonb_build_object('id',p.user_id,'nickname',p.nickname,'friend_code',p.friend_code,'total_xp',coalesce(x.total_xp,0),'metrics',public.fd17_metrics(uid),'achievements',coalesce((select jsonb_agg(jsonb_build_object('id',a.achievement,'date',a.unlocked_at,'notified',a.notified) order by a.unlocked_at,a.achievement) from public.fd17_achievements a where a.user_id=uid),'[]'::jsonb))
+ select jsonb_build_object('id',p.user_id,'nickname',p.nickname,'avatar',p.avatar,'friend_code',p.friend_code,'total_xp',coalesce(x.total_xp,0),'metrics',public.fd17_metrics(uid),'achievements',coalesce((select jsonb_agg(jsonb_build_object('id',a.achievement,'date',a.unlocked_at,'notified',a.notified) order by a.unlocked_at,a.achievement) from public.fd17_achievements a where a.user_id=uid),'[]'::jsonb))
  from public.fd17_profiles p left join public.fd15_progress x on x.user_id=p.user_id where p.user_id=uid;
 $$;
 create or replace function public.faunadex_social(p_action text,p_target uuid default null,p_value text default null,p_room uuid default null) returns jsonb language plpgsql security definer set search_path='' as $$
@@ -108,13 +110,17 @@ begin
    begin update public.fd17_profiles set nickname=btrim(p_value) where user_id=uid;
    exception when unique_violation then raise exception 'Esse nome já está em uso.'; end;
    return public.fd17_profile_data(uid);
+ elsif p_action='avatar' then
+   if p_value is null or p_value not in ('◆','◇','●','▲','■','✦','☼','♣') then raise exception 'Avatar inválido.'; end if;
+   update public.fd17_profiles set avatar=p_value where user_id=uid;
+   return public.fd17_profile_data(uid);
  elsif p_action='lookup' then
    select user_id into target from public.fd17_profiles where (friend_code=upper(btrim(p_value)) or lower(nickname)=lower(btrim(p_value))) and user_id<>uid limit 1;
    if target is null then raise exception 'Jogador não encontrado. Confira o nome ou código.'; end if;
-   return (select jsonb_build_object('id',user_id,'nickname',nickname) from public.fd17_profiles where user_id=target);
+   return (select jsonb_build_object('id',user_id,'nickname',nickname,'avatar',avatar) from public.fd17_profiles where user_id=target);
  elsif p_action='friends' then
-   select coalesce(jsonb_agg(jsonb_build_object('id',p.user_id,'nickname',p.nickname,'status',f1.status,'incoming',f1.recipient=uid) order by p.nickname),'[]'::jsonb) into outdata from public.fd17_friends f1 join public.fd17_profiles p on p.user_id=case when f1.sender=uid then f1.recipient else f1.sender end where f1.sender=uid or f1.recipient=uid;
-   return jsonb_build_object('friends',outdata,'challenges',coalesce((select jsonb_agg(jsonb_build_object('id',d.id,'code',d.code,'nickname',p.nickname,'animal',d.animal1->>'name') order by d.updated_at desc) from public.fd17_challenges c join public.fd15_duels d on d.id=c.room_id join public.fd17_profiles p on p.user_id=d.p1 where c.recipient=uid and d.status='waiting' and exists(select 1 from public.fd17_friends f2 where f2.status='accepted' and least(f2.sender,f2.recipient)=least(uid,d.p1) and greatest(f2.sender,f2.recipient)=greatest(uid,d.p1))),'[]'::jsonb));
+   select coalesce(jsonb_agg(jsonb_build_object('id',p.user_id,'nickname',p.nickname,'avatar',p.avatar,'status',f1.status,'incoming',f1.recipient=uid) order by p.nickname),'[]'::jsonb) into outdata from public.fd17_friends f1 join public.fd17_profiles p on p.user_id=case when f1.sender=uid then f1.recipient else f1.sender end where f1.sender=uid or f1.recipient=uid;
+   return jsonb_build_object('friends',outdata,'challenges',coalesce((select jsonb_agg(jsonb_build_object('id',d.id,'code',d.code,'nickname',p.nickname,'avatar',p.avatar,'animal',d.animal1->>'name') order by d.updated_at desc) from public.fd17_challenges c join public.fd15_duels d on d.id=c.room_id join public.fd17_profiles p on p.user_id=d.p1 where c.recipient=uid and d.status='waiting' and exists(select 1 from public.fd17_friends f2 where f2.status='accepted' and least(f2.sender,f2.recipient)=least(uid,d.p1) and greatest(f2.sender,f2.recipient)=greatest(uid,d.p1))),'[]'::jsonb));
  elsif p_action in ('request','accept','remove','friend_profile','invite') then
    if p_target is null or p_target=uid or not exists(select 1 from public.fd17_profiles where user_id=p_target) then raise exception 'Jogador inválido.'; end if;
    if p_action='request' then
