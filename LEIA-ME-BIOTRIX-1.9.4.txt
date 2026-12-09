@@ -1,0 +1,7 @@
+BIOTRIX 1.9.4 — Atualização de marca
+Extraia o ZIP por cima da pasta atual do FaunaDex (1.9.3, com a base 1.9 instalada). Não substitua a pasta inteira: este é um pacote de atualização.
+Não execute SQL. Não altere o projeto Supabase, chaves, nomes de RPC ou endereço do Render.
+No terminal da pasta do projeto: git add . ; git status ; git commit -m "Biotrix 1.9.4 - Nova identidade" ; git push
+O Render deve iniciar o deploy se o Auto-Deploy estiver habilitado. Aguarde o estado Live no painel e reabra a PWA; se o nome do ícone instalado continuar antigo, remova apenas o atalho/app PWA e reinstale pelo navegador (não exclua a conta).
+Preserva layout 1.9.3, menu sem descrições laterais, câmera e faixa Explorador de fauna.
+31 testes automatizados da base combinada passaram. Não houve teste em dispositivo real, nem deploy ou compilação Android neste ambiente.

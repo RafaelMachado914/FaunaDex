@@ -1,6 +1,6 @@
 {
-  "name": "faunadex",
-  "version": "1.9.1",
+  "name": "biotrix",
+  "version": "1.9.4",
   "private": true,
   "type": "module",
   "scripts": {

@@ -76,4 +76,4 @@ const server=http.createServer(async(req,res)=>{
     const bytes=await readFile(path.join(root,'public',file));res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:bytes);
   }catch(e){console.error(e.message);if(!res.headersSent)json(res,e.status||500,{error:e.status?e.message:'Não foi possível concluir a operação. Tente novamente.'});}
 });
-server.listen(port,host,()=>console.log(`FaunaDex: http://${host}:${port} | API ${key?'configurada':'não configurada'}`));
+server.listen(port,host,()=>console.log(`Biotrix: http://${host}:${port} | API ${key?'configurada':'não configurada'}`));

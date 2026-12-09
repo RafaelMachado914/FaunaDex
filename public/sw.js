@@ -1,4 +1,4 @@
-const CACHE = 'faunadex-shell-v1.9.1';
+const CACHE = 'biotrix-shell-v1.9.4';
 const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/extras.js','/social-ui.js','/social-rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png'];
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 async function updateConfig(cache) {
@@ -21,7 +21,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) if(key.startsWith('faunadex-shell-') && key!==CACHE) await caches.delete(key);
+    for (const key of await caches.keys()) if((key.startsWith('faunadex-shell-') || key.startsWith('biotrix-shell-')) && key!==CACHE) await caches.delete(key);
     await self.clients.claim();
   })());
 });
