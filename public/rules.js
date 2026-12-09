@@ -19,7 +19,7 @@ export function scanRejection(card){
   if(card?.source==='reproduction')return 'Foto recusada: foi identificada uma tela, revista, livro, ilustração ou outra reprodução. Fotografe um animal real.';
   if(!card?.found)return 'Nenhum animal claramente identificado. Tente outra foto.';
   if(card.source!=='real')return 'Não foi possível confirmar que a foto mostra um animal real diretamente. Tente outra foto com o ambiente visível.';
-  if(card.confidence==='baixa'||!speciesKey(card.scientific))return 'Espécie incerta. Tire outra foto para permitir um registro único por espécie.';
+  if(card.confidence==='baixa'||!speciesKey(card.scientific))return 'Espécie incerta. Tire outra foto para confirmar a identificação.';
   return null;
 }
 export const MAX_HP=100;
@@ -49,3 +49,5 @@ export function battleTurn(state,action,rng=Math.random){
   if(!next.hp){next.status='lost';next.log.push('Você perdeu o duelo.');}else next.turn++;
   return next;
 }
+
+export function petKey(c){const k=speciesKey(c?.scientific);const n=String(c?.name||'').toLowerCase();if(k==='canis familiaris'||k==='canis lupus'){if(k==='canis lupus'&&!/cachorro|cão|cao|pug|dog|pastor|labrador|bulldog|poodle|chihuahua|pinscher|rottweiler|beagle|shih|husky|golden|dachshund|vira.lata/.test(n)&&c?.domestic!==true)return null;return /chihuahua/.test(n)?'dog:chihuahua':/dachshund|salsicha/.test(n)?'dog:dachshund':/pug/.test(n)?'dog:pug':/bulldog/.test(n)?'dog:bulldog':'dog';}if(k==='felis catus'||k==='felis domesticus')return /sphynx|esfinge|sem pelo|sem pêlo/.test(n)?'cat:sphynx':'cat';return null;}

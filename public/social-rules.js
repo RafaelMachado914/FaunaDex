@@ -1,3 +1,4 @@
+import {petKey} from './rules.js';
 export const ACHIEVEMENTS = [
   {
     "id": "first",
@@ -212,3 +213,5 @@ export const ACHIEVEMENTS = [
 ];
 export function rarity(power){const n=Number(power);if(!Number.isFinite(n)||n<1||n>50)return 'indefinida';return n<=15?'comum':n<=25?'incomum':n<=35?'raro':n<=44?'epico':'lendario';}
 export const RARITY_LABEL={comum:'COMUM',incomum:'INCOMUM',raro:'RARO',epico:'ÉPICO',lendario:'LENDÁRIO',indefinida:'INDEFINIDA'};
+
+export function cardRarity(c){return petKey(c)?'comum':rarity(c?.power);}

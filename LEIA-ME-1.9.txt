@@ -1,0 +1,8 @@
+FaunaDex 1.9 — Inventário e combate
+1. Faça backup do Supabase. Execute ATUALIZACAO-1.9.sql no SQL Editor, após 1.8. Não reexecute migrações antigas após esta.
+2. Extraia os arquivos na raiz do projeto e envie ao GitHub. Preserve as variáveis do Render e as chaves privadas.
+3. Reabra a PWA após o deploy; confirme V.1.9.
+Inventário inicial por conta: 2 curas, 1 impulso, 1 defesa. Itens persistem e são debitados por uso, inclusive em partidas abertas antigas. Não há anúncios. Recompensa diária por data de Brasília, ciclo de 7 resgates sem perda por ausência. Ataques sorteados no banco: 25% fraco (70%), 50% médio (100%), 25% forte (130%), antes da vantagem de tipo; impulso aumenta o próximo ataque em 50%, defesa reduz o próximo dano pela metade; ambos gastam o turno. Vida máxima 100.
+Duplicidade: apenas cães e gatos domésticos; exceções de raça Pug, Bulldog, Chihuahua, Dachshund e Sphynx. Todos cães/gatos domésticos são comuns; demais raridades mantêm faixas de poder. Conquistas já recebidas não são removidas. Não exclui registros antigos. A raça depende da identificação visual da IA.
+Termos no primeiro login (aceites existentes preservados); dados legais ainda precisam ser revisados antes de lançamento público. A informação de envio de fotos à OpenAI continua nos termos. Vibração depende do suporte do dispositivo/navegador.
+Validação: 29 testes Node passaram; testes de SQL são estruturais, sem execução em PostgreSQL real. Testar com duas contas reais e celular antes de abrir o beta.
