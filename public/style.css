@@ -170,3 +170,31 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .animal-avatar{width:85%;height:85%;max-width:48px;max-height:48px;display:block}.avatar-choice .animal-avatar{width:28px;height:28px}.friend-avatar .animal-avatar{width:18px;height:18px}.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.theme-swatch{display:block;height:22px;border:1px solid var(--ink);margin-bottom:4px}.reduce-fx *{animation:none!important;transition:none!important}.camera-frame:has(+.actions .loading)::after{content:'';position:absolute;left:0;right:0;height:3px;background:#e3edc9;animation:scanline 1.2s infinite alternate linear;pointer-events:none}@keyframes scanline{from{top:0}to{top:98%}}
 
 .xp-mini{display:inline-block;width:32px;height:5px;border:1px solid currentColor;vertical-align:middle}.xp-mini i{display:block;height:100%;background:currentColor}.inventory-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.view{touch-action:pan-y}.menu-list button{min-height:32px}
+
+/* 1.9.1 — menu enxuto e área de controles ampliada. */
+.home-menu{gap:5px}
+.screen .home-menu button{justify-content:flex-start;gap:10px;min-height:38px;padding:7px 10px;font-size:13px;line-height:1.2}
+.home-menu .menu-symbol{margin-right:0;width:20px;min-width:20px;font-size:16px}
+@media(max-width:700px) and (orientation:portrait){
+ .device{height:100dvh;max-height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .top{height:clamp(48px,8.5dvh,68px)}
+ .hinge{flex:none;height:10px}
+ .body{padding-top:8px;padding-bottom:6px;gap:0}
+ .bezel{flex:1 1 0;min-height:0;padding:7px 9px 5px}
+ .bezel-top,.bezel-bottom{flex:none;min-height:10px}
+ .screen{flex:1 1 0;min-height:0;max-height:none;height:auto;margin:5px 0}
+ .view{min-height:0;overflow-y:auto}
+ .control-area{flex:0 0 clamp(116px,23dvh,205px);margin:6px 0 2px;gap:8px;padding-inline:2px;align-items:center}
+ .dpad{--pad-cell:clamp(29px,min(11.5vw,6.4dvh),54px);grid-template-columns:repeat(3,var(--pad-cell));grid-template-rows:repeat(3,var(--pad-cell))}
+ .action-group{gap:clamp(8px,3vw,16px);transform:rotate(-10deg);margin-left:0}
+ .round{width:clamp(44px,min(17vw,9dvh),76px);height:clamp(44px,min(17vw,9dvh),76px)}
+ .system-controls{flex:none;margin:4px 0 6px;gap:clamp(36px,11vw,64px)}
+ .system-controls button{width:clamp(52px,15vw,72px);height:17px}
+ .system-controls>div{gap:6px}
+ .screen .home-menu button{min-height:clamp(30px,4.8dvh,43px);padding:5px 8px;font-size:12px}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:620px){
+ .control-area{flex-basis:clamp(90px,21dvh,130px);margin:4px 0 1px}
+ .system-controls{margin:1px 0 3px}.system-controls button{height:13px}
+ .home-menu{gap:3px}.screen .home-menu button{min-height:28px;font-size:11px}
+}

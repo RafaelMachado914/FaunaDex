@@ -1,0 +1,3 @@
+FaunaDex 1.9.1 — interface mobile.
+Extraia na raiz do projeto e substitua os arquivos. Não há nova migração SQL; mantenha a 1.9 aplicada. Envie ao GitHub e reabra a PWA após o deploy.
+Menu sem legendas redundantes, visor reduzido e controles ampliados.

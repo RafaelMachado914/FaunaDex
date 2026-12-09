@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('compact home retains all eight routes without redundant captions',()=>{const home=read('public/app.js').split("if(page==='home')view.innerHTML=")[1].split('\n')[0];for(const a of ['scan','collection','battle','achievements','profile','friends','inventory','settings'])assert.ok(home.includes(`data-action="${a}"`));assert.doesNotMatch(home,/<small>|class="splash"/);});
+test('portrait layout reserves control space, allows LCD to shrink and preserves scrolling',()=>{const css=read('public/style.css');assert.match(css,/flex:0 0 clamp\(116px,23dvh,205px\)/);assert.match(css,/\.screen\{flex:1 1 0;min-height:0;max-height:none/);assert.match(css,/html,body\{overflow:hidden/);assert.match(css,/\.view\{min-height:0;overflow-y:auto\}/);});
