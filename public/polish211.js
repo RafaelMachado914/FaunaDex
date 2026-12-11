@@ -3,7 +3,7 @@ import {maxHP} from './battle20.js';
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 export function filterCollection(cards,{query='',type='',rarity='',favorites=false,sort='recent'}={}){const q=norm(query);return cards.filter(c=>(!q||[c.name,c.nickname,c.scientific,c.number].some(v=>norm(v).includes(q)))&&(!type||c.type===type)&&(!rarity||cardRarity(c)===rarity)&&(!favorites||c.favorite===true)).sort((a,b)=>sort==='power'?Number(b.power)-Number(a.power):sort==='life'?maxHP(b)-maxHP(a):sort==='name'?norm(a.nickname||a.name).localeCompare(norm(b.nickname||b.name),'pt-BR'):Number(b.date||0)-Number(a.date||0));}
 export function arenaTheme(id){let n=0;for(const c of String(id||''))n=(n*31+c.charCodeAt(0))>>>0;return ['forest','water','mountain','night'][n%4];}
-export function resetCountdown(now=new Date()){const next=new Date(now);next.setUTCHours(24,0,0,0);const mins=Math.max(0,Math.ceil((next-now)/60000));return `${Math.floor(mins/60)}h ${mins%60}min`;}
+export function resetCountdown(now=new Date()){const localNow=new Date(now.toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));const next=new Date(localNow);next.setHours(24,0,0,0);const mins=Math.max(0,Math.ceil((next-localNow)/60000));return `${Math.floor(mins/60)}h ${mins%60}min`;}
 export const TITLES={explorer:['Explorador','Inicial'],naturalist:['Naturalista','25 espécies descobertas'],arena:['Mestre da Arena','50 vitórias'],evolution:['Mestre da Evolução','25 evoluções'],legend:['Lenda da Fauna','Nível 50']};
 
 // Cenários vetoriais originais, sem imagens de terceiros.
