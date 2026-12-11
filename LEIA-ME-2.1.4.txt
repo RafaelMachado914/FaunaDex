@@ -1,0 +1,17 @@
+BIOTRIX 2.1.4 — Wild e equipes
+Base: Biotrix 2.1.3. Atualização incremental, sem mudanças nas BioCargas, Render, login ou chaves.
+
+INSTALAÇÃO
+1. Faça backup do banco existente e encerre duelos em andamento. Execute BIOTRIX-2.1.4-TESTE.sql (ROLLBACK) usando o método que funcionou na 1.9. Caso o editor divida o SQL, use psql com o Session pooler e -v ON_ERROR_STOP=1 -f "caminho-do-arquivo.sql". Nunca compartilhe senha/URI privada.
+2. Se o teste passar, execute BIOTRIX-2.1.4.sql (COMMIT). Não execute novamente os SQL antigos. Este SQL precisa da 2.1.3 instalada. Acrescenta colunas de equipes à tabela existente, ajusta a RPC da arena, protege reservas contra fusão e mantém o comportamento de exportação sem fotos de adversários. Não altera os registros anteriores, nem recria o banco. Nenhuma nova variável de ambiente.
+3. Extraia o ZIP sobre a pasta da 2.1.3, preserve .git e .env. Execute git add . ; git status ; git commit -m "Biotrix 2.1.4 - Wild e equipes" ; git push. Após deploy Live, reabra a PWA nos dispositivos. Confira V.2.1.4.
+4. SQL 2.1.3 incluído só para referência/testes da base; NÃO reexecute. Arquivos em test/fixtures são referências. Rode npm test se desejar.
+
+REGRAS
+- Wild: emblema de pegada sem lente e três losangos chapados decorativos. Carcaça e controles com as proporções anteriores. Inventário: símbolos sólidos e descrição ao selecionar; mantém a recompensa de sete dias. Marcadores de poder/vida chapados sem bordas ou brilho; cards sem contorno decorativo, seleção com destaque.
+- Arena 1x1 preservada. Selecione 3x3 para criar sala ou treinar CPU, com três animais distintos. Entre na sala antes de confirmar a equipe. Selecione os cards na ordem desejada. O código da sala é gerado automaticamente. O primeiro animal confirmado entra primeiro; velocidade decide quem joga. A equipe rival não é revelada antes do início.
+- Cada turno: atacar, usar item ou trocar. Cada animal mantém os PV quando sai de campo. Derrotado: próximo animal vivo entra automaticamente e recebe a vez prevista. Troca voluntária limitada a duas por equipe, sem perder turno extra na troca automática. Bônus de defesa/impulso são zerados ao trocar. 3x3: multiplicador de dano 1,35 e mínimo de 8 PV em acertos; máximo de 2 curas, 1 impulso e 1 defesa por equipe. Multiplayer usa inventário real e concede 1 XP por vitória; treino usa itens separados e não concede XP. CPU substitui automaticamente os derrotados (sem trocas voluntárias estratégicas). Não precisa de OpenAI para a CPU.
+- Som: ataque, dano recebido, erro, cura, impulso, defesa, troca, vitória e derrota, respeitando volume e som. Tempo da CPU de 550ms, consulta online a cada 1500ms, intro online 1050ms; sem pausas artificiais antes dos ataques. Fotos apenas dos combatentes ativos são carregadas na arena; as reservas mantêm atributos, sem duplicação de imagens na equipe.
+
+VALIDAÇÃO
+42 testes Node aprovados, incluindo 150 simulações 3x3 contra CPU (média 16,1 ações; máximo 21 nas condições testadas: poderes 25–35, vida 60–80, ataques equilibrados do jogador, três dificuldades). Resultados não garantem duração real. SQL revisado estruturalmente, não executado em PostgreSQL real. Chromium bloqueou navegação por política do ambiente. Teste visual, áudio em celular e multiplayer real com duas contas ainda precisam de validação.
