@@ -32,7 +32,7 @@ async function authenticatedUser(req){
   return user;
 }
 const schema={type:'object',additionalProperties:false,properties:{found:{type:'boolean'},source:{type:'string',enum:['real','reproduction','uncertain']},name:{type:'string'},scientific:{type:'string'},type:{type:'string',enum:TYPES},power:{type:'integer'},habitat:{type:'string'},description:{type:'string'},ability:{type:'string'},confidence:{type:'string',enum:['alta','media','baixa']}},required:['found','source','name','scientific','type','power','habitat','description','ability','confidence']};
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json; charset=utf-8'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webmanifest':'application/manifest+json; charset=utf-8'};
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 async function body(req){let total=0;const parts=[];for await(const chunk of req){total+=chunk.length;if(total>4*1024*1024)throw Object.assign(new Error('Imagem muito grande.'),{status:413});parts.push(chunk);}try{return JSON.parse(Buffer.concat(parts).toString());}catch{throw Object.assign(new Error('JSON inválido.'),{status:400});}}
 let active=0;

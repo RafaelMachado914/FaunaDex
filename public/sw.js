@@ -1,5 +1,6 @@
-const CACHE = 'biotrix-shell-v2.1.5';
-const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/battle20.js','/arena213.js','/polish211.js','/extras.js','/social-ui.js','/social-rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png','/training-vulture.jpg'];
+const CACHE = 'biotrix-shell-v2.1.5-fix1';
+const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/battle20.js','/arena213.js','/polish211.js','/extras.js','/social-ui.js','/social-rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png'];
+const OPTIONAL_ASSETS = ['/training-vulture.jpg'];
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 async function updateConfig(cache) {
   const response = await fetch('/api/config', {cache:'no-store', credentials:'omit'});
@@ -15,7 +16,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL.map(path => new Request(path,{cache:'reload'})));
-    await Promise.allSettled([updateConfig(cache), cache.add(new Request(SDK,{mode:'cors',credentials:'omit'}))]);
+    await Promise.allSettled([updateConfig(cache), cache.add(new Request(SDK,{mode:'cors',credentials:'omit'})), ...OPTIONAL_ASSETS.map(path => cache.add(new Request(path,{cache:'reload'})))]);
     await self.skipWaiting();
   })());
 });
@@ -48,7 +49,7 @@ self.addEventListener('fetch', event => {
     // Não armazena parâmetros de OAuth. O navegador conserva a URL para o SDK processar o retorno.
     event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match('/index.html'))||fetch(req))); return;
   }
-  if(SHELL.includes(url.pathname)) {
+  if(SHELL.includes(url.pathname) || OPTIONAL_ASSETS.includes(url.pathname)) {
     event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(url.pathname))||fetch(req))); return;
   }
 });

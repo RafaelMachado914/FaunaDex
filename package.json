@@ -1,6 +1,6 @@
 {
   "name": "biotrix",
-  "version": "2.1.5",
+  "version": "2.1.5-fix.1",
   "private": true,
   "type": "module",
   "scripts": {

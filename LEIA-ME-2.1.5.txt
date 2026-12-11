@@ -1,18 +1,11 @@
-BIOTRIX 2.1.5 — BioCargas em Brasília, amigos refinados e treino ajustado
+BIOTRIX 2.1.5 FIX1 — Correção da entrega anterior
 
-O QUE MUDA
-- BioCargas agora renovam pelo horário de Brasília (00:00 local), tanto na reserva quanto na contagem exibida no app.
-- Isso corrige o problema de continuar no “ciclo atual” depois das 21h/22h por causa da virada em UTC.
-- Tela de amigos mais limpa, com organização por blocos e botões coloridos, sem perder funcionalidades.
-- Treino CPU ajustado: o modo fácil ficou mais leve.
-- O treino CPU agora usa a imagem do urubu enviada para representar o oponente virtual.
+Corrige Content-Type JPEG do servidor e atualiza o cache da PWA. A foto do urubu agora é servida como image/jpeg. A foto é um recurso opcional na instalação do cache, portanto uma falha isolada dela não impede a instalação do shell. Preserva a tela de amigos e o treino da 2.1.5.
 
-COMO APLICAR
-1. Faça backup do banco e garanta que a 2.1.4 já esteja instalada.
-2. Execute BIOTRIX-2.1.5-TESTE.sql (ROLLBACK).
-3. Se tudo rodar sem erro, execute BIOTRIX-2.1.5.sql (COMMIT).
-4. Extraia o ZIP sobre a pasta atual do projeto, preservando .git e .env.
-5. Faça o deploy normalmente. Depois, reabra a PWA para atualizar o cache e confira V.2.1.5.
-
-OBSERVAÇÃO
-- A correção das BioCargas entra em vigor assim que o SQL 2.1.5 for aplicado. Como a janela passa a contar da meia-noite de Brasília, os usos feitos antes da meia-noite local deixam de consumir a cota do novo dia.
+Extraia sobre a pasta do projeto atual, mantendo .git, .env e config.js.
+Execute git add . ; git commit -m "Biotrix 2.1.5 FIX1 - JPEG e cache" ; git push.
+No Render, se necessário, use Manual Deploy > Deploy latest commit.
+Aguarde o deploy estar Live e feche/reabra a PWA. A versão visível deve ser V.2.1.5 FIX1.
+Para teste local: npm start e http://localhost:3000/training-vulture.jpg.
+Não execute SQL novamente se já aplicou a correção da 2.1.5. Nenhuma mudança nova no banco.
+O servidor local precisa das próprias variáveis de ambiente; as do Render não são copiadas automaticamente. Não envie chaves privadas ao GitHub.
