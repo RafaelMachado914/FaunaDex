@@ -1,5 +1,5 @@
-const CACHE = 'biotrix-shell-v2.0.0';
-const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/battle20.js','/extras.js','/social-ui.js','/social-rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png'];
+const CACHE = 'biotrix-shell-v2.1.2';
+const SHELL = ['/index.html','/style.css','/app.js','/rules.js','/battle20.js','/polish211.js','/extras.js','/social-ui.js','/social-rules.js','/pwa.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png'];
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 async function updateConfig(cache) {
   const response = await fetch('/api/config', {cache:'no-store', credentials:'omit'});

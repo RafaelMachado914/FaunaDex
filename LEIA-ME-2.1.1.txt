@@ -1,0 +1,10 @@
+BIOTRIX 2.1.1 — Perfil, catálogo e sons
+Base: Biotrix 2.1.0. Este ZIP é um pacote de atualização, não substitua a pasta inteira.
+1. Faça backup do banco. Use o mesmo método de execução SQL que funcionou na 2.1. Execute BIOTRIX-2.1.1-TESTE.sql (ROLLBACK) e confira se não há erros. Só depois execute BIOTRIX-2.1.1.sql (COMMIT). Não reexecute scripts anteriores.
+2. Extraia o ZIP sobre a pasta atual. Preserve .env, config.js e todas as chaves. git add . ; git status ; git commit -m "Biotrix 2.1.1 - Perfil e efeitos" ; git push
+3. Abra a PWA após o deploy e confirme V.2.1.1. Não há novas variáveis no Render. Não há anúncios nem mudanças nas regras de combate/evolução.
+Cabeçalho: BioCargas à esquerda, título ao centro, XP à direita. Toque na BioCarga para consultar o tempo até a renovação UTC.
+Catálogo: busca, filtros, favoritos, ordenação e selo de evolução. Abra a ficha para marcar favorito ou destacar um animal no perfil. A foto do favorito aparece apenas no seu próprio perfil; amigos veem dados do destaque, sem foto adicional.
+Perfil: estatísticas coloridas, moldura de avatar, títulos com desbloqueio validado pelo banco, histórico de espécies descobertas e contagem cumulativa de evoluções a partir dos registros existentes. Não é possível recuperar espécies/evoluções de registros consumidos antes desta atualização.
+Arena: quatro fundos vetoriais originais, efeitos elementais, apresentação dos combatentes/títulos e sons. Áudio depende de interação prévia e suporte do navegador. Conquistas agora têm fanfarra original, aviso dourado e redução temporária do volume da trilha.
+Validação: 26 testes Node passaram com a base de dependências históricas montada; HTTP usou Supabase simulado. O Chromium abriu, mas o ambiente bloqueou navegação localhost; não houve validação visual nem execução SQL em PostgreSQL real. Não publique diretamente sem testar SQL, login, evolução, perfil e batalha com duas contas. CPU e missões diárias não estão nesta versão.

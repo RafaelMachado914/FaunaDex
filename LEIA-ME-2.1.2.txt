@@ -1,0 +1,2 @@
+BIOTRIX 2.1.2 — ajuste visual das conquistas
+Extraia sobre a versão 2.1.1, substituindo os arquivos. Não execute SQL nem altere variáveis de ambiente. Restaura a notificação compacta verde e a estrela original da lista, mantendo a fanfarra, XP e demais funcionalidades. Atualiza cache PWA.

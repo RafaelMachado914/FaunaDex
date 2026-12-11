@@ -4,7 +4,7 @@ import {existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {TYPES,speciesKey,scanRejection} from './public/rules.js';
-import {rollPower} from './public/battle20.js';
+import {rollPower,rollHP} from './public/battle20.js';
 const root=path.dirname(fileURLToPath(import.meta.url));
 if(existsSync(path.join(root,'.env'))) process.loadEnvFile(path.join(root,'.env'));
 const cfg=await import('./config.js').catch(()=>({}));
@@ -43,6 +43,7 @@ const server=http.createServer(async(req,res)=>{
     if(url.pathname==='/health'&&req.method==='GET')return json(res,200,{ok:true});
     if(url.pathname==='/api/config'&&req.method==='GET')return json(res,200,{supabaseUrl,supabaseKey});
     if(url.pathname==='/api/delete-account'&&req.method==='POST'){if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return json(res,403,{error:'Origem não permitida.'});const user=await authenticatedUser(req);if(!adminKey)return json(res,503,{error:'Exclusão indisponível.'});const result=await fetch(supabaseUrl+'/auth/v1/admin/users/'+encodeURIComponent(user.id),{method:'DELETE',headers:{apikey:adminKey,Authorization:'Bearer '+adminKey},signal:AbortSignal.timeout(15000)});return json(res,result.ok?200:502,{ok:result.ok});}
+    if(url.pathname==='/api/charges'&&req.method==='GET'){const user=await authenticatedUser(req);if(!allowedEmails.has('*')&&!allowedEmails.has(user.email.toLowerCase()))return json(res,200,{limit:perUserLimit,remaining:0,global_remaining:0});const data=await adminRPC('fd21_charges',{p_user:user.id,p_limit:perUserLimit,p_global:globalLimit});return json(res,200,data);}
     if(url.pathname==='/api/identify'&&req.method==='POST'){
       if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host)return json(res,403,{error:'Origem não permitida.'});
       const user=await authenticatedUser(req);
@@ -66,13 +67,13 @@ const server=http.createServer(async(req,res)=>{
         if(rejection)return json(res,422,{error:rejection});
         card.scientific=speciesKey(card.scientific).replace(/^./,c=>c.toUpperCase());
         if(!TYPES.includes(card.type)||typeof card.name!=='string'||!card.name.trim())throw new Error('Resposta inválida');
-        card.power=rollPower(card.power);
+        card.power=rollPower(card.power);card.max_hp=rollHP();
         await adminRPC('fd18_complete',{p_user:user.id,p_ticket:ticket,p_card:card,p_image:image});return json(res,200,{...card,ticket});
       }finally{active--;}
     }
     if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Método não permitido.'});
     // Lista explícita: nenhum arquivo privado pode ser servido.
-    const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/rules.js':'rules.js','/battle20.js':'battle20.js','/extras.js':'extras.js','/social-ui.js':'social-ui.js','/social-rules.js':'social-rules.js','/pwa.js':'pwa.js','/sw.js':'sw.js','/manifest.webmanifest':'manifest.webmanifest','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/icon-maskable.png':'icon-maskable.png'};
+    const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/rules.js':'rules.js','/battle20.js':'battle20.js','/polish211.js':'polish211.js','/extras.js':'extras.js','/social-ui.js':'social-ui.js','/social-rules.js':'social-rules.js','/pwa.js':'pwa.js','/sw.js':'sw.js','/manifest.webmanifest':'manifest.webmanifest','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png','/icon-maskable.png':'icon-maskable.png'};
     const file=files[url.pathname];if(!file)return json(res,404,{error:'Não encontrado.'});
     const bytes=await readFile(path.join(root,'public',file));res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:bytes);
   }catch(e){console.error(e.message);if(!res.headersSent)json(res,e.status||500,{error:e.status?e.message:'Não foi possível concluir a operação. Tente novamente.'});}
