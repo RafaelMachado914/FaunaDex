@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {maxHP,hpRatioState,rollHP,evolutionStats,availableCharges} from '../public/battle20.js';
 import {cardRarity} from '../public/social-rules.js';
-const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>readFileSync(new URL(p.endsWith('.sql')&&!p.startsWith('BIOTRIX-2.1.3')?'./fixtures/'+p:'../'+p,import.meta.url),'utf8');
 test('2.1: new life rolls 50–85 inclusive, old max remains 100',()=>{assert.equal(maxHP({}),100);assert.equal(rollHP(()=>0),50);assert.equal(rollHP(()=>.999999),85);for(let i=0;i<1000;i++)assert.ok(rollHP(()=>i/1000)>=50&&rollHP(()=>i/1000)<=85);});
 test('2.1: evolution gains exactly +3/+5 until respective caps',()=>{assert.deepEqual(evolutionStats({power:24,max_hp:75}),{power:27,max_hp:80});assert.deepEqual(evolutionStats({power:49,max_hp:98}),{power:50,max_hp:100});assert.deepEqual(evolutionStats({power:50,max_hp:100}),{power:50,max_hp:100});});
 test('2.1: HP color reflects individual maximum, not absolute HP',()=>{assert.deepEqual(hpRatioState(50,{max_hp:50}),{value:100,level:'green',current:50,max:50});assert.equal(hpRatioState(25,{max_hp:50}).level,'yellow');assert.equal(hpRatioState(12,{max_hp:50}).level,'red');assert.equal(hpRatioState(80,{max_hp:50}).current,50);});

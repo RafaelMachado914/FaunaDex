@@ -4,6 +4,6 @@ if ('serviceWorker' in navigator) {
     try {
       const registration = await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
       registration.update().catch(()=>{});
-    } catch(err) { console.warn('Biotrix PWA:',err.message); }
+    } catch(err) { console.warn('FaunaDex PWA:',err.message); }
   });
 }

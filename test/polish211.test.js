@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {filterCollection,arenaTheme,resetCountdown,TITLES} from '../public/polish211.js';
-const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>readFileSync(new URL(p.endsWith('.sql')&&!p.startsWith('BIOTRIX-2.1.3')?'./fixtures/'+p:'../'+p,import.meta.url),'utf8');
 const cards=[{name:'Águia',nickname:'Zeus',type:'ar',rarity:'raro',power:30,max_hp:75,date:1},{name:'Gato',nickname:'Mingau',type:'terra',rarity:'comum',power:12,max_hp:90,date:2,favorite:true}];
 test('catalog search ignores accents, filters type, rarity and favorites',()=>{assert.equal(filterCollection(cards,{query:'aguia'})[0].nickname,'Zeus');assert.equal(filterCollection(cards,{query:'mingau',type:'terra',rarity:'comum',favorites:true}).length,1);assert.equal(filterCollection(cards,{favorites:true,rarity:'raro'}).length,0);});
 test('catalog sort does not mutate originals',()=>{assert.equal(filterCollection(cards,{sort:'life'})[0].name,'Gato');assert.equal(filterCollection(cards,{sort:'power'})[0].name,'Águia');assert.equal(filterCollection(cards,{sort:'name'})[0].name,'Gato');assert.equal(cards[0].name,'Águia');});

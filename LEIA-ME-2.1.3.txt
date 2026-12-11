@@ -1,0 +1,19 @@
+BIOTRIX 2.1.3 — Nova arena, atributos e treino solo
+Base: 2.1 + 2.1.1 + patch 2.1.2 (conquistas clássicas). Sem novas variáveis de ambiente.
+
+INSTALAÇÃO (mesmo Supabase, requer SQL 1.9 já instalado)
+1. Faça backup do banco. Encerre duelos ativos se possível e evite atualizações enquanto estiver testando.
+2. Execute BIOTRIX-2.1.3-TESTE.sql (termina em ROLLBACK). Use o método que funcionou na 1.9, preferencialmente psql pelo Session pooler se o editor do Supabase dividir comandos PL/pgSQL. Em psql, use -v ON_ERROR_STOP=1 -f "caminho-do-arquivo.sql". Nunca compartilhe a senha/URI privada.
+3. Se o teste passar, execute BIOTRIX-2.1.3.sql (COMMIT). Este SQL é consolidado: contém o reparo de 2.1 e 2.1.1 e a arena atualizada, com os mesmos nomes de funções. Não execute SQL antigos depois. Os SQL em test/fixtures são apenas referências de testes, não devem ser instalados.
+4. Extraia o ZIP sobre a pasta do projeto. Preserve .env, config.js e .git. Execute git add . ; git status ; git commit -m "Biotrix 2.1.3 - Arena e CPU" ; git push. Aguarde Live no Render e reabra a PWA em ambos os dispositivos. Não publique a versão nova se o SQL falhar.
+5. Verifique versão V.2.1.3 e, no SQL Editor, a existência da função public.fd21_animal(text,uuid,uuid,text). A RPC da renomeação envia os quatro parâmetros explicitamente. O SQL notifica PostgREST para recarregar o schema.
+
+NOVIDADES
+- Criar/entrar em sala gera/valida código antes de escolher animal. Ambos escolhem por cards e confirmam, o servidor inicia apenas com os dois prontos. Sala antiga pode ser retomada; nenhum histórico recente na tela. Sair de uma sala em espera cancela a sala para ambos.
+- Defesa, velocidade e precisão calculadas por tipo e poder; os dados existentes de poder/vida não são redefinidos. Defesa reduz até 25% do dano antes da proteção de itens; velocidade define início (sorteio no empate); precisão define chance do ataque potente. Ataques equilibrados/defensivos acertam normalmente.
+- CPU local, três dificuldades, adversários virtuais com sprites próprios, trilha e efeitos preservados. Treino não dá XP, não concede conquistas competitivas, não debita itens reais, não exige OpenAI. Usa 2 curas, 1 impulso, 1 defesa de treino por partida. Sem histórico persistente do modo solo.
+- Inventário com símbolos próprios SVG, nome e quantidade abaixo; mesma recompensa diária.
+- Renomeação, BioCargas, numeração, perfil e títulos: o SQL recria os componentes 2.1/2.1.1 faltantes e mantém registros atuais. A ação de fusão continua consumindo apenas o animal secundário após confirmação explícita.
+
+VALIDAÇÃO
+35 testes Node passaram (npm test), incluindo 120 simulações de partidas completas contra CPU, testes HTTP com serviço simulado e verificações estáticas de SQL. O Chromium bloqueou navegação por política do ambiente; o layout não foi validado no celular. Não há PostgreSQL real neste ambiente: SQL e PvP real requerem validação no projeto. Nenhum deploy/alteração remota foi efetuado.
