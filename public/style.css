@@ -214,3 +214,38 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .home-menu small{display:none}
 .menu-symbol{display:inline-grid;place-items:center;width:22px;min-width:22px;text-align:center}
 .scan-symbol svg{display:block}
+
+/* BIOTRIX 2.0: preserves the 1.9.4 shell dimensions. */
+.screen .home-menu button{grid-template-columns:22px minmax(0,1fr);gap:8px}
+.type-terra{--badge-bg:#dfaf6c;--badge-ink:#55310c}
+.type-agua{--badge-bg:#80d2f1;--badge-ink:#123e69}
+.type-ar{--badge-bg:#c2eaff;--badge-ink:#234963}
+.type-hibrido{--badge-bg:#9de186;--badge-ink:#164a21}
+.rarity-comum{--badge-bg:#e5e9e3;--badge-ink:#394238}
+.rarity-incomum{--badge-bg:#8fe2a3;--badge-ink:#164d27}
+.rarity-raro{--badge-bg:#89b8ff;--badge-ink:#163b82}
+.rarity-epico{--badge-bg:#d7a2fc;--badge-ink:#54217d}
+.rarity-lendario{--badge-bg:#ffd15b;--badge-ink:#633700}
+.arena-hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:5px}
+.arena-hud-card{min-width:0;border:1px solid #728458;padding:5px;background:#b7c78f;display:grid;gap:3px}
+.arena-hud-card>small{font-size:9px;font-weight:bold;letter-spacing:.6px}
+.arena-hud-card>strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;line-height:1.2}
+.arena-hp{height:9px;border:1px solid #34442a;background:#87976b;overflow:hidden;--hp:#32a64d}
+.arena-hp.yellow{--hp:#e9ba26}.arena-hp.red{--hp:#d7463d}.arena-hp i{display:block;background:var(--hp);height:100%;transition:width .3s ease;box-shadow:inset 0 2px 0 #ffffff35}
+.arena-hud-meta{display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap;font-size:9px;font-weight:bold}.arena-hud-meta .tag{font-size:8px;padding:1px 3px}
+.arena-landscape{height:clamp(103px,20dvh,170px);position:relative;border:2px solid #536747;overflow:hidden;isolation:isolate;background:#a0b27c}
+.arena-landscape>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.arena-token{position:absolute;display:grid;justify-items:center;width:34%;max-width:125px;gap:2px;bottom:10%;z-index:1;transform-origin:center}
+.arena-token.own{left:10%}.arena-token.enemy{right:10%;bottom:18%}
+.arena-token img{display:block;width:min(100%,88px);height:clamp(50px,10dvh,82px);object-fit:cover;border:2px solid #39482f;background:#b7c78f;box-shadow:3px 3px 0 #435b3970;filter:saturate(.65)}
+.arena-token span{font-size:10px;font-weight:bold;color:#e4ebc8;background:#45583a;padding:2px 5px;box-shadow:2px 2px 0 #253f3260}
+.arena-fx{position:absolute;z-index:2;left:50%;top:28%;transform:translateX(-50%);opacity:0;font-weight:bold;letter-spacing:1px;padding:5px 8px;border:2px solid currentColor;background:#e3edc9;color:#355c2c;pointer-events:none;font-size:13px;text-align:center}
+.arena-fx.powerful{color:#9a3028;background:#ffe0a3}.arena-fx.balanced{color:#245b91;background:#c3e8ff}.arena-fx.miss{color:#5c5550;background:#e5e2d2}.arena-fx.defensive,.arena-fx.heal{color:#245e35;background:#c9ecad}
+.attack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}
+.screen .attack-grid button{min-width:0;min-height:50px;padding:5px 3px;display:grid;align-content:center;gap:3px;overflow-wrap:anywhere;text-align:center;font-size:11px;line-height:1.15;color:var(--move-ink);background:var(--move-bg);border:1px solid var(--move-ink);box-shadow:inset 0 -3px #00000019}
+.screen .attack-grid button small{display:block;font-size:8px;line-height:1.15;letter-spacing:0;color:inherit}
+.attack-grid .move-defensive{--move-bg:#a8e49d;--move-ink:#24542b}.attack-grid .move-balanced{--move-bg:#97caff;--move-ink:#224a80}.attack-grid .move-powerful{--move-bg:#ffb590;--move-ink:#7b3020}
+.screen .attack-grid button.selected:not(:disabled){outline:2px solid var(--ink);outline-offset:-3px;filter:brightness(.93)}
+.screen .attack-grid button:disabled{opacity:.56;cursor:not-allowed}
+@media(max-width:360px){.screen .home-menu button{grid-template-columns:18px minmax(0,1fr)}.arena-hud-card{padding:4px}.screen .attack-grid button{font-size:10px}.screen .attack-grid button small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.arena-hp i{transition:none}}
